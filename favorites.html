@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Таңдаулылар - STOCKSOUND</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body class="catalog-page">
+
+    <header class="navbar">
+        <div class="logo">
+            <img src="img/Logo.png" alt="STOCKSOUND"> 
+        </div>
+        <nav class="nav-links">
+            <a href="index.html">Басты бет</a>
+            <a href="index.html#instruments">Аспаптар</a>
+            <a href="index.html#features">Мүмкіндіктер</a>
+            <a href="#">Оқыту</a>
+        </nav>
+        <div class="auth-group">
+            <a href="favorites.html" class="btn-fav-square">
+                <i class="fa-solid fa-heart" style="color: #f2a341;"></i>
+            </a>
+            <div class="auth-button">
+                <a href="#" class="btn-login">Кіру</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <h1 class="fav-title">Менің таңдаулыларым</h1>
+
+<div id="favoritesContainer" class="notes-grid">
+    </div>
+
+        <div id="emptyState" class="empty-state" style="display: none;">
+    <i class="fa-regular fa-heart"></i>
+    <h3>Таңдаулылар тізімі бос</h3>
+    <p>Өзіңізге ұнаған ноталарды осы жерге сақтап қойыңыз.</p>
+    <a href="dombra.html" class="btn-submit">Ноталарға өту</a>
+</div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <p>Copyright © 2025 RPO3. All Right Reserved.</p>
+            <div class="footer-location">
+                <i class="fa-solid fa-location-dot"></i>
+                <span>INTC, Almaty, Qazaqstan</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <div id="modalOverlay"></div>
+
+<div id="noteModal" class="modal note-detail-modal">
+    <button class="modal-close-x" id="closeNoteModalX">&times;</button>
+    
+    <div class="note-modal-content">
+        <div class="modal-header">
+            <h2 id="modalNoteTitle">Название песни</h2>
+            <p id="modalNoteAuthor" class="modal-author">Автор</p>
+        </div>
+        
+        <div class="modal-body">
+            <p id="modalNoteDescription" class="modal-description">
+                Махаббатқа, жігіттің көңілін жаулайтын сиқырлы сезімдерге, өмірдің тәтті сәттеріне арналған нәзік әуен мен әсем сөздер арқылы тыңдарманға әсер етеді.
+            </p>
+        </div>
+        
+        <div class="modal-footer">
+            <div class="modal-actions">
+                <button class="btn-download-note">
+                    <i class="fa-solid fa-cloud-arrow-down"></i>
+                    <span>Нота жүктеу</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

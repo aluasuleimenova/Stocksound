@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Домбыра ноталары - STOCKSOUND</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body class="catalog-page">
+
+    <header class="navbar">
+    <div class="logo">
+        <img src="img/Logo.png" alt="STOCKSOUND"> 
+        <span>STOCKSOUND</span>
+    </div>
+    <nav class="nav-links">
+        <a href="index.html">Басты бет</a>
+        <a href="#">Аспаптар</a>
+        <a href="#">Мүмкіндіктер</a>
+        <a href="#">Оқыту</a>
+    </nav>
+    <div class="auth-group">
+        <a href="favorites.html" class="btn-fav-square">
+            <i class="fa-solid fa-heart"></i>
+        </a>
+        <div class="auth-button">
+            <a href="#" class="btn-login">Кіру</a>
+        </div>
+    </div>
+</header>
+
+    <main class="container">
+        <div class="catalog-search">
+            <input type="text" id="catalogSearchInput" placeholder="Күй немесе әннің атауын іздеу...">
+            <i class="fa-solid fa-magnifying-glass"></i>
+        </div>
+
+        <div class="notes-grid">
+            <div class="note-card" data-id="28">
+                <h3>Во кузнице</h3>
+                <p>народная мелодия</p>
+                <div class="note-actions">
+                    <a href="#" class="btn-view">Қарау</a>
+                    <button class="fav-btn"><i class="fa-regular fa-heart"></i></button>
+                </div>
+            </div>
+            <div class="note-card" data-id="29">
+                <h3>Коробейники</h3>
+                <p>народная мелодия</p>
+                <div class="note-actions"><a href="#" class="btn-view">Қарау</a><button class="fav-btn"><i class="fa-regular fa-heart"></i></button></div>
+            </div>
+            <div class="note-card" data-id="30">
+                <h3>Ягодка красная</h3>
+                <p>казачья народная песня</p>
+                <div class="note-actions"><a href="#" class="btn-view">Қарау</a><button class="fav-btn"><i class="fa-regular fa-heart"></i></button></div>
+            </div>
+            <div class="note-card" data-id="31">
+                <h3>Катюша</h3>
+                <p>популярная советская песня</p>
+                <div class="note-actions"><a href="#" class="btn-view">Қарау</a><button class="fav-btn"><i class="fa-regular fa-heart"></i></button></div>
+            </div>
+            <div class="note-card" data-id="32">
+                <h3>Ой, мороз, мороз</h3>
+                <p>классическая русская народная песня</p>
+                <div class="note-actions"><a href="#" class="btn-view">Қарау</a><button class="fav-btn"><i class="fa-regular fa-heart"></i></button></div>
+            </div>
+            <div class="note-card" data-id="33">
+                <h3>Калинка</h3>
+                <p>русская народная мелодия</p>
+                <div class="note-actions"><a href="#" class="btn-view">Қарау</a><button class="fav-btn"><i class="fa-regular fa-heart"></i></button></div>
+            </div>
+            <div class="note-card" data-id="34">
+                <h3>Одинокая гармонь</h3>
+                <p>романтическая советская песня</p>
+                <div class="note-actions"><a href="#" class="btn-view">Қарау</a><button class="fav-btn"><i class="fa-regular fa-heart"></i></button></div>
+            </div>
+            <div class="note-card" data-id="35">
+                <h3>Эй, ухнем!</h3>
+                <p>знаменитая русская народная песня</p>
+                <div class="note-actions"><a href="#" class="btn-view">Қарау</a><button class="fav-btn"><i class="fa-regular fa-heart"></i></button></div>
+            </div>
+            <div class="note-card" data-id="36">
+                <h3>Валенки</h3>
+                <p>традиционная русская народная песня</p>
+                <div class="note-actions"><a href="#" class="btn-view">Қарау</a><button class="fav-btn"><i class="fa-regular fa-heart"></i></button></div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <p>Copyright © 2025 RPO3. All Right Reserved.</p>
+            <div class="footer-location"><i class="fa-solid fa-location-dot"></i> INTC, Almaty, Qazaqstan</div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <div id="modalOverlay"></div> <div id="noteModal" class="modal note-detail-modal">
+    <button class="modal-close-x" id="closeNoteModalX">&times;</button>
+    
+    <div class="note-modal-content">
+        <div class="modal-header">
+            <h2 id="modalNoteTitle">Название песни</h2>
+            <p id="modalNoteAuthor" class="modal-author">Автор</p>
+        </div>
+        
+        <div class="modal-body">
+            <p id="modalNoteDescription" class="modal-description">
+                Махаббатқа, жігіттің көңілін жаулайтын сиқырлы сезімдерге, өмірдің тәтті сәттеріне арналған нәзік әуен мен әсем сөздер арқылы тыңдарманға әсер етеді.
+            </p>
+        </div>
+        
+        <div class="modal-footer">
+            <div class="modal-actions">
+                <button class="btn-download-note">
+                    <i class="fa-solid fa-cloud-arrow-down"></i> 
+                    <span>Нота жүктеу</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

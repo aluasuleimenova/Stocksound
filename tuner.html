@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STOCKSOUND - Музыкалық аспаптар</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="navbar">
+    <div class="logo">
+        <img src="img/Logo.png" alt="STOCKSOUND">
+    </div>
+    <nav class="nav-links">
+        <a href="index.html">Басты бет</a>
+        <a href="#Toolbox">Аспаптар</a>
+        <a href="#possibilities">Мүмкіндіктер</a>
+        <a href="./tuner.html">Тюнер</a>
+    </nav>
+    <div class="auth-group">
+        <a href="favorites.html" class="btn-fav-square">
+            <i class="fa-solid fa-heart"></i>
+        </a>
+        <div class="auth-button">
+            <a href="#" class="btn-login">Кіру</a>
+        </div>
+    </div>
+</header>
+<section id="tuner-card-section">
+    <div class="tuner-card">
+        <div class="card-header">
+            <h3><i class="fa-solid fa-guitar"></i> Аспаптарды баптау</h3>
+            <p>Микрофонға рұқсат беріп, аспапты реттеңіз</p>
+        </div>
+        
+        <div class="tuner-frame-wrapper">
+            <iframe 
+                src="https://www.onlinetuner.net/" 
+                allow="microphone" 
+                scrolling="no"
+                id="tuner-iframe">
+            </iframe>
+        </div>
+
+        <div class="card-footer">
+            <span><i class="fa-solid fa-circle-info"></i> Егер тюнер істемесе, HTTPS қосылғанын тексеріңіз</span>
+        </div>
+    </div>
+    <div class="tuner-card info-card">
+    <div class="card-header">
+        <h3><i class="fa-solid fa-book-open"></i> Нұсқаулық: Қалай баптау керек?</h3>
+    </div>
+    <div class="card-content">
+        <div class="instr-grid">
+            <div class="instr-item">
+                <h4><i class="fa-solid fa-guitar"></i> Гитара (Standard E)</h4>
+                <p>1-ішек: <b>E4</b> (Ми) | 2: <b>B3</b> (Си) | 3: <b>G3</b> (Соль) | 4: <b>D3</b> (Ре) | 5: <b>A2</b> (Ля) | 6: <b>E2</b> (Ми)</p>
+            </div>
+            <div class="instr-item">
+                <h4><i class="fa-solid fa-music"></i> Укулеле</h4>
+                <p>1-ішек: <b>A4</b> | 2: <b>E4</b> | 3: <b>C4</b> | 4: <b>G4</b></p>
+            </div>
+        </div>
+        <div class="tuning-tips">
+            <p><strong><i class="fa-solid fa-lightbulb"></i> Кеңес:</strong> Стрелка ортада (0) тұрып, түсі жасылға өзгергенде — ішек дұрыс бапталған болып саналады.</p>
+        </div>
+    </div>
+</div>
+</section>
+
+<footer class="footer">
+        <div class="footer-container">
+            <p class="copyright">Copyright © 2025 RPO3. All Right Reserved.</p>
+            <div class="footer-location">
+                <i class="fa-solid fa-location-dot"></i>
+                <span>INTC, Almaty, Qazaqstan</span>
+            </div>
+        </div>
+    </footer>
+<script src="script.js"></script>
+</body>
+</html>

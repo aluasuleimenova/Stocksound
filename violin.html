@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Домбыра ноталары - STOCKSOUND</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body class="catalog-page">
+
+    <header class="navbar">
+    <div class="logo">
+        <img src="img/Logo.png" alt="STOCKSOUND"> 
+        <span>STOCKSOUND</span>
+    </div>
+    <nav class="nav-links">
+        <a href="index.html">Басты бет</a>
+        <a href="#">Аспаптар</a>
+        <a href="#">Мүмкіндіктер</a>
+        <a href="#">Оқыту</a>
+    </nav>
+    <div class="auth-group">
+        <a href="favorites.html" class="btn-fav-square">
+            <i class="fa-solid fa-heart"></i>
+        </a>
+        <div class="auth-button">
+            <a href="#" class="btn-login">Кіру</a>
+        </div>
+    </div>
+</header>
+
+    <main class="container">
+        <div class="catalog-search">
+            <input type="text" id="catalogSearchInput" placeholder="Күй немесе әннің атауын іздеу...">
+            <i class="fa-solid fa-magnifying-glass"></i>
+        </div>
+
+        <div class="notes-grid">
+            <div class="note-card" data-id="19">
+                <h3>The Four Seasons</h3>
+                <p>Antonio Vivaldi</p>
+                <div class="note-actions">
+                    <a href="#" class="btn-view">Қарау</a>
+                    <button class="fav-btn"><i class="fa-regular fa-heart"></i></button>
+                </div>
+            </div>
+            <div class="note-card" data-id="20">
+                <h3>Meditation</h3>
+                <p>Jules  Massenet</p>
+                <div class="note-actions"><a href="#" class="btn-view">Қарау</a><button class="fav-btn"><i class="fa-regular fa-heart"></i></button></div>
+            </div>
+            <div class="note-card" data-id="21">
+                <h3>Merry Go Round of Life</h3>
+                <p>Howl’s Moving Castle</p>
+                <div class="note-actions"><a href="#" class="btn-view">Қарау</a><button class="fav-btn"><i class="fa-regular fa-heart"></i></button></div>
+            </div>
+            <div class="note-card" data-id="22">
+                <h3> Rewrite the Stars</h3>
+                <p>The Greatest Showman</p>
+                <div class="note-actions"><a href="#" class="btn-view">Қарау</a><button class="fav-btn"><i class="fa-regular fa-heart"></i></button></div>
+            </div>
+            <div class="note-card" data-id="23">
+                <h3> Let Me Down Slowly</h3>
+                <p>Alec Benjamin</p>
+                <div class="note-actions"><a href="#" class="btn-view">Қарау</a><button class="fav-btn"><i class="fa-regular fa-heart"></i></button></div>
+            </div>
+            <div class="note-card" data-id="24">
+                <h3> Skyfall</h3>
+                <p>Adele</p>
+                <div class="note-actions"><a href="#" class="btn-view">Қарау</a><button class="fav-btn"><i class="fa-regular fa-heart"></i></button></div>
+            </div>
+            <div class="note-card" data-id="25">
+                <h3> Orange</h3>
+                <p>Your Lie in April OST</p>
+                <div class="note-actions"><a href="#" class="btn-view">Қарау</a><button class="fav-btn"><i class="fa-regular fa-heart"></i></button></div>
+            </div>
+            <div class="note-card" data-id="26">
+                <h3>Theme</h3>
+                <p>Violet Evergarden</p>
+                <div class="note-actions"><a href="#" class="btn-view">Қарау</a><button class="fav-btn"><i class="fa-regular fa-heart"></i></button></div>
+            </div>
+            <div class="note-card" data-id="27">
+                <h3>Viva La Vida</h3>
+                <p>Coldplay</p>
+                <div class="note-actions"><a href="#" class="btn-view">Қарау</a><button class="fav-btn"><i class="fa-regular fa-heart"></i></button></div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <p>Copyright © 2025 RPO3. All Right Reserved.</p>
+            <div class="footer-location"><i class="fa-solid fa-location-dot"></i> INTC, Almaty, Qazaqstan</div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <div id="modalOverlay"></div> <div id="noteModal" class="modal note-detail-modal">
+    <button class="modal-close-x" id="closeNoteModalX">&times;</button>
+    
+    <div class="note-modal-content">
+        <div class="modal-header">
+            <h2 id="modalNoteTitle">Название песни</h2>
+            <p id="modalNoteAuthor" class="modal-author">Автор</p>
+        </div>
+        
+        <div class="modal-body">
+            <p id="modalNoteDescription" class="modal-description">
+                Махаббатқа, жігіттің көңілін жаулайтын сиқырлы сезімдерге, өмірдің тәтті сәттеріне арналған нәзік әуен мен әсем сөздер арқылы тыңдарманға әсер етеді.
+            </p>
+        </div>
+        
+        <div class="modal-footer">
+            <div class="modal-actions">
+                <button class="btn-download-note">
+                    <i class="fa-solid fa-cloud-arrow-down"></i> 
+                    <span>Нота жүктеу</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
