@@ -15,18 +15,19 @@
     </div>
     <nav class="nav-links">
         <a href="index.html">Басты бет</a>
-        <a href="#Toolbox">Аспаптар</a>
-        <a href="#possibilities">Мүмкіндіктер</a>
+        <a href="index.html#Toolbox">Аспаптар</a>
+        <a href="index.html#possibilities">Мүмкіндіктер</a>
         <a href="./tuner.html">Тюнер</a>
     </nav>
     <div class="auth-group">
-        <a href="favorites.html" class="btn-fav-square">
-            <i class="fa-solid fa-heart"></i>
-        </a>
-        <div class="auth-button">
-            <a href="#" class="btn-login">Кіру</a>
-        </div>
+    <a href="favorites.html" class="btn-fav-square">
+        <i class="fa-solid fa-heart"></i>
+    </a>
+
+    <div class="auth-button" id="authContainer">
+        <a href="#" class="btn-login" id="openLoginBtn">Кіру</a>
     </div>
+</div>
 </header>
 <section id="tuner-card-section">
     <div class="tuner-card">
@@ -80,5 +81,74 @@
         </div>
     </footer>
 <script src="script.js"></script>
+<div id="modalOverlay"></div>
+
+<div id="loginModal" class="modal">
+    <button id="closeModal" class="close-btn">&times;</button>
+
+    <div class="modal-content">
+        <h2 id="modalTitle">Кіру</h2>
+
+        <form id="authForm" class="login-form">
+            <div class="form-group" id="nameGroup" style="display: none;">
+                <label for="registerName">Аты</label>
+                <input type="text" id="registerName" placeholder="Атыңыз">
+            </div>
+
+            <div class="form-group">
+                <label for="authEmail">Email</label>
+                <input type="email" id="authEmail" placeholder="your@email.com" required>
+            </div>
+
+            <div class="form-group">
+                <label for="authPassword">Құпия сөз</label>
+                <input type="password" id="authPassword" placeholder="......." required>
+            </div>
+
+            <button type="submit" class="btn-submit" id="submitAuthBtn">Кіру</button>
+        </form>
+
+        <p style="margin-top: 15px; text-align: center;">
+            <span id="switchText">Аккаунтыңыз жоқ па?</span>
+            <a href="#" id="switchModeBtn">Тіркелу</a>
+        </p>
+    </div>
+</div>
+
+<div id="profileModal" class="modal">
+    <button id="closeProfileModal" class="close-btn">&times;</button>
+
+    <div class="modal-content">
+        <h2>Профиль</h2>
+
+        <div class="profile-modal-box">
+            <p><strong>Аты:</strong> <span id="profileName">-</span></p>
+            <p><strong>Email:</strong> <span id="profileEmail">-</span></p>
+
+            <div class="profile-phone-row">
+                <p><strong>Нөмір:</strong> <span id="profilePhone">Қосылмаған</span></p>
+                <button type="button" id="addPhoneBtn" class="btn-submit small-btn">Нөмір қосу</button>
+            </div>
+
+            <div id="phoneFormWrap" style="display: none; margin-top: 12px;">
+                <input type="text" id="phoneInput" placeholder="+7 777 123 45 67">
+                <button type="button" id="savePhoneBtn" class="btn-submit small-btn" style="margin-top: 10px;">
+                    Сақтау
+                </button>
+            </div>
+
+            <div class="recent-notes-block" style="margin-top: 25px;">
+                <h3>Соңғы қаралған ноталар</h3>
+                <ul id="recentNotesList" class="recent-notes-list">
+                    <li>Әзірге қаралған ноталар жоқ</li>
+                </ul>
+            </div>
+
+            <button type="button" id="logoutFromProfileBtn" class="btn-submit logout-full-btn" style="margin-top: 20px;">
+                Шығу
+            </button>
+        </div>
+    </div>
+</div>
 </body>
 </html>

@@ -88,145 +88,549 @@ document.addEventListener('DOMContentLoaded', () => {
 
     };
 
-    let favorites = JSON.parse(localStorage.getItem('favNotes')) || [];
+    const authContainer = document.getElementById("authContainer");
+    const modalOverlay = document.getElementById("modalOverlay");
+    const loginModal = document.getElementById("loginModal");
+    const profileModal = document.getElementById("profileModal");
+    const authForm = document.getElementById("authForm");
+    const modalTitle = document.getElementById("modalTitle");
+    const submitAuthBtn = document.getElementById("submitAuthBtn");
+    const switchModeBtn = document.getElementById("switchModeBtn");
+    const switchText = document.getElementById("switchText");
+    const nameGroup = document.getElementById("nameGroup");
+    const registerName = document.getElementById("registerName");
+    const authEmail = document.getElementById("authEmail");
+    const authPassword = document.getElementById("authPassword");
 
-    const updateUI = () => {
-        const favContainer = document.getElementById('favoritesContainer');
-        const emptyState = document.getElementById('emptyState');
-        const navHeart = document.querySelector('.btn-fav-square i');
+    const profileName = document.getElementById("profileName");
+    const profileEmail = document.getElementById("profileEmail");
+    const profilePhone = document.getElementById("profilePhone");
+    const addPhoneBtn = document.getElementById("addPhoneBtn");
+    const phoneFormWrap = document.getElementById("phoneFormWrap");
+    const phoneInput = document.getElementById("phoneInput");
+    const savePhoneBtn = document.getElementById("savePhoneBtn");
+    const recentNotesList = document.getElementById("recentNotesList");
+    const logoutFromProfileBtn = document.getElementById("logoutFromProfileBtn");
+
+    const favoritesKey = "favNotes";
+    let favorites = JSON.parse(localStorage.getItem(favoritesKey)) || [];
+    let isRegisterMode = false;
+
+    function getUsers() {
+        return JSON.parse(localStorage.getItem("users")) || [];
+    }
+
+    function saveUsers(users) {
+        localStorage.setItem("users", JSON.stringify(users));
+    }
+
+    function getCurrentUser() {
+        return JSON.parse(localStorage.getItem("currentUser")) || null;
+    }
+
+    function saveCurrentUser(user) {
+        localStorage.setItem("currentUser", JSON.stringify(user));
+    }
+
+    function getRecentNotesKey(email) {
+        return `recentNotes_${email}`;
+    }
+
+    function getRecentNotes() {
+        const currentUser = getCurrentUser();
+        if (!currentUser) return [];
+        return JSON.parse(localStorage.getItem(getRecentNotesKey(currentUser.email))) || [];
+    }
+
+    function saveRecentNotes(notes) {
+        const currentUser = getCurrentUser();
+        if (!currentUser) return;
+        localStorage.setItem(getRecentNotesKey(currentUser.email), JSON.stringify(notes));
+    }
+
+    function addRecentNote(note) {
+        const currentUser = getCurrentUser();
+        if (!currentUser) return;
+
+        let notes = getRecentNotes();
+        notes = notes.filter(item => !(item.id === note.id && item.page === note.page));
+        notes.unshift(note);
+
+        if (notes.length > 6) {
+            notes = notes.slice(0, 6);
+        }
+
+        saveRecentNotes(notes);
+    }
+
+    function renderRecentNotes() {
+        if (!recentNotesList) return;
+
+        const notes = getRecentNotes();
+
+        if (!notes.length) {
+            recentNotesList.innerHTML = "<li>Әзірге қаралған ноталар жоқ</li>";
+            return;
+        }
+
+        recentNotesList.innerHTML = notes.map(note => {
+            return `<li><a href="${note.page}">${note.title}</a></li>`;
+        }).join("");
+    }
+
+    function openOverlay() {
+        if (modalOverlay) modalOverlay.classList.add("active");
+    }
+
+    function closeOverlay() {
+        if (modalOverlay) modalOverlay.classList.remove("active");
+    }
+
+    function openLoginModal() {
+        if (loginModal) loginModal.classList.add("active");
+        openOverlay();
+    }
+
+    function closeLoginModal() {
+        if (loginModal) loginModal.classList.remove("active");
+        if (authForm) authForm.reset();
+        closeOverlay();
+    }
+
+    function openProfileModal() {
+        fillProfileModal();
+        if (profileModal) profileModal.classList.add("active");
+        openOverlay();
+    }
+
+    function closeProfileModal() {
+        if (profileModal) profileModal.classList.remove("active");
+        if (phoneFormWrap) phoneFormWrap.style.display = "none";
+        if (phoneInput) phoneInput.value = "";
+        closeOverlay();
+    }
+
+    function closeNoteModal() {
+        const noteModal = document.getElementById("noteModal");
+        if (noteModal) noteModal.classList.remove("active");
+        closeOverlay();
+    }
+
+    function closeAllModals() {
+        closeLoginModal();
+        closeProfileModal();
+        closeNoteModal();
+    }
+
+    function setLoginMode() {
+        isRegisterMode = false;
+        if (modalTitle) modalTitle.textContent = "Кіру";
+        if (submitAuthBtn) submitAuthBtn.textContent = "Кіру";
+        if (switchText) switchText.textContent = "Аккаунтыңыз жоқ па?";
+        if (switchModeBtn) switchModeBtn.textContent = "Тіркелу";
+        if (nameGroup) nameGroup.style.display = "none";
+        if (registerName) registerName.required = false;
+    }
+
+    function setRegisterMode() {
+        isRegisterMode = true;
+        if (modalTitle) modalTitle.textContent = "Тіркелу";
+        if (submitAuthBtn) submitAuthBtn.textContent = "Тіркелу";
+        if (switchText) switchText.textContent = "Аккаунтыңыз бар ма?";
+        if (switchModeBtn) switchModeBtn.textContent = "Кіру";
+        if (nameGroup) nameGroup.style.display = "block";
+        if (registerName) registerName.required = true;
+    }
+
+    function renderAuthUI() {
+        if (!authContainer) return;
+
+        const currentUser = getCurrentUser();
+
+        if (currentUser) {
+            authContainer.innerHTML = `
+                <button class="profile-trigger" id="profileTrigger" type="button">
+                    <div class="profile-avatar">
+                        ${currentUser.name ? currentUser.name.charAt(0).toUpperCase() : "U"}
+                    </div>
+                    <span class="profile-trigger-name">${currentUser.name || "User"}</span>
+                </button>
+            `;
+
+            const profileTrigger = document.getElementById("profileTrigger");
+            if (profileTrigger) {
+                profileTrigger.addEventListener("click", openProfileModal);
+            }
+        } else {
+            authContainer.innerHTML = `
+                <a href="#" class="btn-login" id="openLoginBtn">Кіру</a>
+            `;
+
+            const openLoginBtn = document.getElementById("openLoginBtn");
+            if (openLoginBtn) {
+                openLoginBtn.addEventListener("click", (e) => {
+                    e.preventDefault();
+                    setLoginMode();
+                    openLoginModal();
+                });
+            }
+        }
+    }
+
+    function fillProfileModal() {
+        const currentUser = getCurrentUser();
+        if (!currentUser) return;
+
+        if (profileName) profileName.textContent = currentUser.name || "-";
+        if (profileEmail) profileEmail.textContent = currentUser.email || "-";
+
+        if (currentUser.phone && currentUser.phone.trim() !== "") {
+            if (profilePhone) profilePhone.textContent = currentUser.phone;
+            if (addPhoneBtn) addPhoneBtn.textContent = "Өзгерту";
+        } else {
+            if (profilePhone) profilePhone.textContent = "Қосылмаған";
+            if (addPhoneBtn) addPhoneBtn.textContent = "Нөмір қосу";
+        }
+
+        renderRecentNotes();
+    }
+
+    function updateCurrentUserInUsers(currentUser) {
+        let users = getUsers();
+        users = users.map(user => {
+            if (user.email === currentUser.email) {
+                return { ...user, ...currentUser };
+            }
+            return user;
+        });
+        saveUsers(users);
+        saveCurrentUser(currentUser);
+    }
+
+    function savePhoneNumber() {
+        const currentUser = getCurrentUser();
+        if (!currentUser) return;
+
+        const phone = phoneInput ? phoneInput.value.trim() : "";
+
+        if (!phone) {
+            alert("Нөмірді енгізіңіз");
+            return;
+        }
+
+        currentUser.phone = phone;
+        updateCurrentUserInUsers(currentUser);
+
+        if (profilePhone) profilePhone.textContent = phone;
+        if (addPhoneBtn) addPhoneBtn.textContent = "Өзгерту";
+        if (phoneFormWrap) phoneFormWrap.style.display = "none";
+        if (phoneInput) phoneInput.value = "";
+    }
+
+    function logoutUser() {
+        localStorage.removeItem("currentUser");
+        closeProfileModal();
+        renderAuthUI();
+    }
+
+    function updateFavoritesUI() {
+        const favContainer = document.getElementById("favoritesContainer");
+        const emptyState = document.getElementById("emptyState");
+        const navHeart = document.querySelector(".btn-fav-square i");
 
         if (navHeart) {
-            navHeart.style.color = favorites.length > 0 ? '#f2a341' : 'white';
+            navHeart.style.color = favorites.length > 0 ? "#f2a341" : "white";
         }
 
         if (favContainer) {
-            favContainer.innerHTML = '';
+            favContainer.innerHTML = "";
+
             if (favorites.length === 0) {
-                if (emptyState) emptyState.style.display = 'block';
-                favContainer.style.display = 'none';
+                if (emptyState) emptyState.style.display = "block";
+                favContainer.style.display = "none";
             } else {
-                if (emptyState) emptyState.style.display = 'none';
-                favContainer.style.display = 'grid';
+                if (emptyState) emptyState.style.display = "none";
+                favContainer.style.display = "grid";
+
                 favorites.forEach(id => {
                     const data = noteData[id];
-                    if (data) {
-                        const cardHtml = `
-                            <div class="note-card" data-id="${id}">
-                                <div class="note-info">
-                                    <h3>${data.title}</h3>
-                                    <p>${data.author}</p>
-                                </div>
-                                <div class="note-actions">
-                                    <button class="btn-view">Қарау</button>
-                                    <button class="fav-btn"><i class="fa-solid fa-heart active-heart"></i></button>
-                                </div>
-                            </div>`;
-                        favContainer.insertAdjacentHTML('beforeend', cardHtml);
-                    }
+                    if (!data) return;
+
+                    favContainer.insertAdjacentHTML("beforeend", `
+                        <div class="note-card" data-id="${id}">
+                            <div class="note-info">
+                                <h3>${data.title}</h3>
+                                <p>${data.author}</p>
+                            </div>
+                            <div class="note-actions">
+                                <button class="btn-view">Қарау</button>
+                                <button class="fav-btn"><i class="fa-solid fa-heart active-heart"></i></button>
+                            </div>
+                        </div>
+                    `);
                 });
             }
         }
 
-        document.querySelectorAll('.note-card').forEach(card => {
-            const id = card.getAttribute('data-id');
-            const icon = card.querySelector('.fav-btn i');
-            if (icon) {
-                if (favorites.includes(id)) {
-                    icon.classList.replace('fa-regular', 'fa-solid');
-                    icon.classList.add('active-heart');
-                } else {
-                    icon.classList.replace('fa-solid', 'fa-regular');
-                    icon.classList.remove('active-heart');
-                }
+        document.querySelectorAll(".note-card").forEach(card => {
+            const id = card.getAttribute("data-id");
+            const icon = card.querySelector(".fav-btn i");
+
+            if (!icon) return;
+
+            if (favorites.includes(id)) {
+                icon.classList.remove("fa-regular");
+                icon.classList.add("fa-solid", "active-heart");
+            } else {
+                icon.classList.remove("fa-solid", "active-heart");
+                icon.classList.add("fa-regular");
             }
         });
-    };
+    }
+function openNoteModalById(id) {
+    const data = noteData[id];
+    const noteModal = document.getElementById("noteModal");
+    const titleEl = document.getElementById("modalNoteTitle");
+    const authorEl = document.getElementById("modalNoteAuthor");
+    const descEl = document.getElementById("modalNoteDescription");
 
-    document.addEventListener('click', (e) => {
-        const overlay = document.getElementById('modalOverlay');
-        
-        if (e.target.classList.contains('btn-login')) {
+    console.log("Клик по note id:", id);
+    console.log("data:", data);
+    console.log("noteModal:", noteModal);
+    console.log("titleEl:", titleEl);
+    console.log("authorEl:", authorEl);
+    console.log("descEl:", descEl);
+
+    if (!data || !noteModal || !titleEl || !authorEl || !descEl) {
+        alert("Модалка не найдена или noteData не совпадает");
+        return;
+    }
+
+    titleEl.innerText = data.title;
+    authorEl.innerText = data.author;
+    descEl.innerText = data.desc;
+
+    noteModal.classList.add("active");
+    openOverlay();
+
+    addRecentNote({
+        id,
+        title: data.title,
+        page: window.location.pathname.split("/").pop() || "index.html"
+    });
+}
+
+    if (switchModeBtn) {
+        switchModeBtn.addEventListener("click", (e) => {
             e.preventDefault();
-            const loginModal = document.getElementById('loginModal');
-            if (loginModal) {
-                loginModal.classList.add('active');
-                if (overlay) overlay.classList.add('active');
+            if (isRegisterMode) {
+                setLoginMode();
+            } else {
+                setRegisterMode();
             }
-        }
+        });
+    }
 
-        if (e.target.id === 'closeModal' || e.target.closest('#closeModal')) {
-            document.getElementById('loginModal').classList.remove('active');
-            if (overlay) overlay.classList.remove('active');
-        }
+    if (authForm) {
+        authForm.addEventListener("submit", (e) => {
+            e.preventDefault();
 
-        const favBtn = e.target.closest('.fav-btn');
+            const email = authEmail ? authEmail.value.trim().toLowerCase() : "";
+            const password = authPassword ? authPassword.value.trim() : "";
+            const name = registerName ? registerName.value.trim() : "";
+
+            if (!email || !password) {
+                alert("Барлық міндетті өрістерді толтырыңыз");
+                return;
+            }
+
+            let users = getUsers();
+
+            if (isRegisterMode) {
+                if (!name) {
+                    alert("Атыңызды енгізіңіз");
+                    return;
+                }
+
+                const userExists = users.find(user => user.email === email);
+                if (userExists) {
+                    alert("Бұл email арқылы аккаунт тіркелген");
+                    return;
+                }
+
+                const newUser = {
+                    name,
+                    email,
+                    password,
+                    phone: ""
+                };
+
+                users.push(newUser);
+                saveUsers(users);
+                saveCurrentUser({
+                    name: newUser.name,
+                    email: newUser.email,
+                    phone: ""
+                });
+
+                closeLoginModal();
+                renderAuthUI();
+                alert("Тіркелу сәтті аяқталды!");
+            } else {
+                const foundUser = users.find(user => user.email === email && user.password === password);
+
+                if (!foundUser) {
+                    alert("Email немесе құпия сөз қате");
+                    return;
+                }
+
+                saveCurrentUser({
+                    name: foundUser.name,
+                    email: foundUser.email,
+                    phone: foundUser.phone || ""
+                });
+
+                closeLoginModal();
+                renderAuthUI();
+                alert("Кіру сәтті орындалды!");
+            }
+        });
+    }
+
+    if (addPhoneBtn) {
+        addPhoneBtn.addEventListener("click", () => {
+            if (!phoneFormWrap) return;
+            phoneFormWrap.style.display =
+                phoneFormWrap.style.display === "block" ? "none" : "block";
+        });
+    }
+
+    if (savePhoneBtn) {
+        savePhoneBtn.addEventListener("click", savePhoneNumber);
+    }
+
+    if (logoutFromProfileBtn) {
+        logoutFromProfileBtn.addEventListener("click", logoutUser);
+    }
+
+    document.addEventListener("click", (e) => {
+        const favBtn = e.target.closest(".fav-btn");
+        const viewBtn = e.target.closest(".btn-view");
+        const closeLoginBtn = e.target.closest("#closeModal");
+        const closeProfileBtn = e.target.closest("#closeProfileModal");
+        const closeNoteBtn = e.target.closest("#closeNoteModalX");
+        const downloadBtn = e.target.closest(".btn-download-note");
+
         if (favBtn) {
-            const id = favBtn.closest('.note-card').getAttribute('data-id');
+            const card = favBtn.closest(".note-card");
+            if (!card) return;
+
+            const id = card.getAttribute("data-id");
             const index = favorites.indexOf(id);
-            if (index > -1) { favorites.splice(index, 1); } 
-            else { favorites.push(id); }
-            localStorage.setItem('favNotes', JSON.stringify(favorites));
-            updateUI();
+
+            if (index > -1) {
+                favorites.splice(index, 1);
+            } else {
+                favorites.push(id);
+            }
+
+            localStorage.setItem(favoritesKey, JSON.stringify(favorites));
+            updateFavoritesUI();
             return;
         }
 
-        if (e.target.classList.contains('btn-view') || e.target.closest('.btn-view')) {
-            const id = e.target.closest('.note-card').getAttribute('data-id');
-            const data = noteData[id];
-            if (data) {
-                document.getElementById('modalNoteTitle').innerText = data.title;
-                document.getElementById('modalNoteAuthor').innerText = data.author;
-                document.getElementById('modalNoteDescription').innerText = data.desc;
-                document.getElementById('noteModal').classList.add('active');
-                if (overlay) overlay.classList.add('active');
+        if (viewBtn) {
+            e.preventDefault();
+            const card = viewBtn.closest(".note-card");
+            if (!card) return;
+
+            const id = card.getAttribute("data-id");
+            openNoteModalById(id);
+            return;
+        }
+
+        if (downloadBtn) {
+            const titleEl = document.getElementById("modalNoteTitle");
+            const title = titleEl ? titleEl.innerText : "";
+            const currentNote = Object.values(noteData).find(note => note.title === title);
+
+            if (currentNote && currentNote.pdf && currentNote.pdf !== ".") {
+                window.open(currentNote.pdf, "_blank");
+            } else {
+                alert("Кешіріңіз, бұл файл әлі жүктелмеген.");
             }
+            return;
         }
 
-        if (e.target.closest('.btn-download-note')) {
-            const title = document.getElementById('modalNoteTitle').innerText;
-            const currentNote = Object.values(noteData).find(n => n.title === title);
-            if (currentNote && currentNote.pdf) { window.open(currentNote.pdf, '_blank'); } 
-            else { alert("Кешіріңіз, бұл файл әлі жүктелмеген."); }
+        if (closeLoginBtn) {
+            closeLoginModal();
+            return;
         }
 
-        if (e.target.id === 'modalOverlay' || 
-            e.target.id === 'closeNoteModal' || 
-            e.target.id === 'closeNoteModalX' || 
-            e.target.classList.contains('btn-close-note')) {
-            
-            document.querySelectorAll('.modal').forEach(m => m.classList.remove('active'));
-            if (overlay) overlay.classList.remove('active');
+        if (closeProfileBtn) {
+            closeProfileModal();
+            return;
+        }
+
+        if (closeNoteBtn) {
+            closeNoteModal();
+            return;
+        }
+
+        if (e.target.id === "modalOverlay") {
+            closeAllModals();
         }
     });
 
-    updateUI();
-const searchInput = document.getElementById('instrumentSearch');
-const instrumentsSection = document.getElementById('Toolbox');
-const instrumentCards = document.querySelectorAll('.instrument-card');
+    const searchInput = document.getElementById("instrumentSearch");
+    const instrumentsSection = document.getElementById("Toolbox");
+    const instrumentCards = document.querySelectorAll(".instrument-card");
 
-if (searchInput) {
-    searchInput.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') {
-            e.preventDefault(); 
+    if (searchInput && instrumentsSection && instrumentCards.length) {
+        searchInput.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") {
+                e.preventDefault();
 
-            const query = searchInput.value.toLowerCase().trim();
+                const query = searchInput.value.toLowerCase().trim();
 
-            instrumentsSection.scrollIntoView({
-                behavior: 'smooth',
-                block: 'start'
-            });
+                instrumentsSection.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
 
-            instrumentCards.forEach(card => {
-                const title = card.querySelector('h3').innerText.toLowerCase();
-                const desc = card.querySelector('p').innerText.toLowerCase();
+                instrumentCards.forEach(card => {
+                    const title = card.querySelector("h3")?.innerText.toLowerCase() || "";
+                    const desc = card.querySelector("p")?.innerText.toLowerCase() || "";
 
-                if (title.includes(query) || desc.includes(query)) {
-                    card.style.display = 'flex';
+                    if (!query || title.includes(query) || desc.includes(query)) {
+                        card.style.display = "flex";
+                    } else {
+                        card.style.display = "none";
+                    }
+                });
+            }
+        });
+    }
+
+    const catalogSearchInput = document.getElementById("catalogSearchInput");
+    if (catalogSearchInput) {
+        catalogSearchInput.addEventListener("input", () => {
+            const query = catalogSearchInput.value.toLowerCase().trim();
+
+            document.querySelectorAll(".note-card").forEach(card => {
+                const title = card.querySelector("h3")?.innerText.toLowerCase() || "";
+                const author = card.querySelector("p")?.innerText.toLowerCase() || "";
+
+                if (!query || title.includes(query) || author.includes(query)) {
+                    card.style.display = "";
                 } else {
-                    card.style.display = 'none';
+                    card.style.display = "none";
                 }
             });
-        }
-    });
-}
+        });
+    }
+
+    setLoginMode();
+    renderAuthUI();
+    updateFavoritesUI();
 });

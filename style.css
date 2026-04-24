@@ -862,3 +862,301 @@ body.loaded {
         display: none;
     }
 }
+#modalOverlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: none;
+    z-index: 999;
+}
+
+#modalOverlay.active {
+    display: block;
+}
+
+.modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.9);
+    width: 90%;
+    max-width: 420px;
+    background: #fff;
+    border-radius: 16px;
+    padding: 30px 25px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+    display: none;
+    z-index: 1000;
+}
+
+.modal.active {
+    display: block;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 14px;
+    border: none;
+    background: transparent;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group input {
+    padding: 12px 14px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+.btn-submit {
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    background: #111;
+    color: #fff;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.profile-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #f4f4f4;
+    padding: 8px 12px;
+    border-radius: 999px;
+}
+
+.profile-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #111;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+}
+
+.profile-info {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+}
+
+.profile-name {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.profile-email {
+    font-size: 11px;
+    color: #666;
+}
+
+.logout-btn {
+    border: none;
+    background: crimson;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.btn-login {
+    display: inline-block;
+    padding: 10px 18px;
+    border-radius: 999px;
+    background: #111;
+    color: white;
+    text-decoration: none;
+}
+.profile-trigger {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    padding: 0;
+}
+
+.profile-trigger-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: #111;
+}
+
+.profile-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #111;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 16px;
+}
+
+.profile-modal-box p {
+    margin: 10px 0;
+    font-size: 15px;
+}
+
+.profile-phone-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+#phoneInput {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+.small-btn {
+    padding: 10px 14px;
+    font-size: 14px;
+}
+
+.logout-full-btn {
+    width: 100%;
+    background: crimson;
+}
+
+.recent-notes-list {
+    margin: 12px 0 0;
+    padding-left: 18px;
+}
+
+.recent-notes-list li {
+    margin-bottom: 8px;
+}
+
+.recent-notes-list a {
+    text-decoration: none;
+    color: #111;
+    font-weight: 500;
+}
+
+.recent-notes-list a:hover {
+    text-decoration: underline;
+}
+.profile-trigger {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    padding: 0;
+}
+
+.profile-trigger-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: white;
+}
+
+.profile-modal-box p {
+    margin: 10px 0;
+    font-size: 15px;
+    color: #222;
+}
+
+.profile-phone-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+#phoneInput {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+.small-btn {
+    padding: 10px 14px;
+    font-size: 14px;
+    width: auto;
+}
+
+.logout-full-btn {
+    width: 100%;
+    background: crimson !important;
+}
+
+.recent-notes-list {
+    margin: 12px 0 0;
+    padding-left: 18px;
+}
+
+.recent-notes-list li {
+    margin-bottom: 8px;
+}
+
+.recent-notes-list a {
+    text-decoration: none;
+    color: #111;
+    font-weight: 500;
+}
+
+.recent-notes-list a:hover {
+    text-decoration: underline;
+}
+
+#profileModal {
+    width: 90%;
+    max-width: 520px;
+    padding: 34px 28px;
+}
+
+#profileModal .modal-content {
+    width: 100%;
+}
+
+#profileModal h2 {
+    font-size: 30px;
+    color: var(--primary-blue);
+    margin-bottom: 18px;
+}
+
+@media (max-width: 768px) {
+    .profile-trigger-name {
+        display: none;
+    }
+
+    #profileModal {
+        max-width: 94%;
+        padding: 26px 18px;
+    }
+}
